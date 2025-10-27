@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Щоденні нотки любові ☕❤️</title>
+  <style>
+    body {
+      background: linear-gradient(180deg, #f5e6d3 0%, #f2d7c2 100%);
+      font-family: 'Segoe UI', sans-serif;
+      color: #4b2e1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.3rem;
+      margin-bottom: 15px;
+      color: #3e2415;
+    }
+    .message-box {
+      background: #fff9f5;
+      border-radius: 20px;
+      padding: 30px 40px;
+      box-shadow: 0 8px 16px rgba(75, 46, 26, 0.2);
+      max-width: 520px;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      transition: all 0.3s ease;
+    }
+    .message-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 18px rgba(75, 46, 26, 0.25);
+    }
+    .day {
+      font-weight: 700;
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+      color: #a65f3d;
+    }
+    .signature {
+      margin-top: 25px;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #a65f3d;
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #b48a6e;
+    }
+  </style>
+</head>
+<body>
+  <h1>Привіт, кицю ❤️</h1>
+  <div class="message-box">
+    <div class="day" id="day"></div>
+    <div id="message"></div>
+    <div class="signature">Твій буся ☕❤️</div>
+  </div>
+  <footer>Щоденні нотки любові ☕ — трохи тепла навіть у похмурі дні 🤎</footer>
+
+  <script>
+    const messages = [
+      "Сьогодні початок нашої кавової подорожі ☕. Хай цей день буде теплим, як твої обійми.",
+      "Пам’ятай, кицю: ти можеш усе. Навіть коли за вікном сіро — ти моє світло ❤️.",
+      "Зроби сьогодні паузу й усміхнись. Бо твоя усмішка розганяє будь-які хмари ☀️.",
+      "Кава, плед і ти — ось формула ідеального дня ☕❤️.",
+      "Іноді найкраще, що можна зробити — просто бути поруч. Я завжди поряд, кицю.",
+      "Сьогодні день для маленьких радощів: аромат кави, теплі думки й наші спогади.",
+      "Ти знаєш, чому я тебе люблю? Бо навіть у похмуру погоду ти — мій промінчик ☀️.",
+      "Коли стане холодно — згадай, що тебе завжди гріє моє серце ❤️.",
+      "Світ кращий, коли ти посміхаєшся. Не забувай про це, кицю ☕.",
+      "Давай домовимось: сьогодні без суму. Лише тепло, кава і любов ☕❤️.",
+      "Нехай цей день подарує тобі спокій і трохи світла. Ти заслуговуєш на це ✨.",
+      "Маленьке нагадування: я тебе дуже люблю. Без причин, просто так 💌.",
+      "Якщо щось не виходить — не страшно. Ми все подолаємо разом 💪.",
+      "Сьогодні ідеальний день для усмішки. Почни з неї — і світ стане яскравішим ☀️.",
+      "Кицю, зроби ковток кави й вдихни момент. Ти — диво, і цей день твій ☕.",
+      "Ти не просто гарна. Ти м’якість у моєму хаосі ❤️.",
+      "Іноді слова не потрібні. Просто знай — я поруч, навіть у тиші ☕.",
+      "Якщо б кожен день мав аромат, то твій сьогодні пахне кавою й спокоєм 🤎.",
+      "Ти мій маленький ритуал щастя. Без тебе день не смакує ☕❤️.",
+      "Кицю, сьогодні час для себе. Ти заслуговуєш на відпочинок і спокій 🌙.",
+      "Думки про тебе — мій найкращий антистрес ☕.",
+      "Нехай цей день буде м’яким, як вершки у каві, і теплим, як твої обійми.",
+      "Я не знаю, що буде завтра. Але знаю, що сьогодні хочу, щоб ти усміхнулась ❤️.",
+      "Ти додаєш світла навіть у найпохмуріші дні 💕.",
+      "Нехай твоє серце буде легким, навіть коли небо сіре ☁️.",
+      "Коли п’єш сьогодні каву — знай, я думаю про тебе ☕.",
+      "Найсолодше в моєму дні — думка про тебе 💫.",
+      "Люблю тебе не за щось. А просто за те, що ти — моя киця ❤️.",
+      "Ти — моя щоденна нотка любові ☕❤️.",
+      "Коли закінчаться ці 30 днів — я почну нові, бо любов не має меж 💖."
+    ];
+
+    const startDate = new Date("2025-10-28T00:00:00");
+    const today = new Date();
+    const diffTime = today - startDate;
+    const dayIndex = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+    const dayElem = document.getElementById("day");
+    const messageElem = document.getElementById("message");
+
+    if (dayIndex < 0) {
+      dayElem.textContent = "";
+      messageElem.textContent = "Ще трішки — і почнеться твоя щоденна порція тепла ☕❤️";
+    } else if (dayIndex < messages.length) {
+      dayElem.textContent = `День ${dayIndex + 1}:`;
+      messageElem.textContent = messages[dayIndex];
+    } else {
+      dayElem.textContent = "30 днів любові завершено 💌";
+      messageElem.textContent = "Але я все одно щодня думаю про тебе ☕❤️.";
+    }
+  </script>
+</body>
+</html>
